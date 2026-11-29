@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
+  <title>REDOX | Gaming Creator</title>
+  <meta name="description" content="REDOX — gaming content creator, BGMI Conqueror, and gamer across action, adventure and open-world titles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#09090d;--panel:#121219;--muted:#a2a2ad;--red:#ff304f;--line:rgba(255,255,255,.1);--white:#f7f7fb}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,90%);margin:auto}
+    header{position:fixed;top:0;left:0;width:100%;z-index:10;background:rgba(9,9,13,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font:800 1.45rem Orbitron,sans-serif;letter-spacing:3px}.logo span{color:var(--red)}
+    .links{display:flex;gap:30px;align-items:center}.links a{font-size:.9rem;color:#d0d0d8;transition:.2s}.links a:hover{color:var(--red)}
+    .ig-btn,.primary{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:white;padding:12px 20px;border-radius:6px;font-weight:800;letter-spacing:.3px;box-shadow:0 8px 30px #ff304f33;transition:.2s}
+    .ig-btn:hover,.primary:hover{transform:translateY(-3px);filter:brightness(1.1)}
+    .menu{display:none;background:none;border:0;color:white;font-size:1.7rem}
+    .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:130px 0 80px;isolation:isolate}
+    .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 78% 42%,#68152566,transparent 38%),linear-gradient(115deg,#09090d 30%,#111018 100%)}
+    .hero:after{content:"";position:absolute;right:-8%;top:18%;width:540px;height:540px;border:1px solid #ff304f2b;border-radius:50%;box-shadow:0 0 0 55px #ff304f08,0 0 0 110px #ff304f06;z-index:-1}
+    .eyebrow{color:var(--red);font-size:.78rem;font-weight:800;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px}
+    h1{font:800 clamp(3.3rem,9vw,7.2rem)/.98 Orbitron,sans-serif;letter-spacing:-4px;margin-bottom:24px}
+    h1 span{color:var(--red);text-shadow:0 0 35px #ff304f55}
+    .hero-copy{max-width:600px;color:#c2c2cc;font-size:1.08rem;margin-bottom:32px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap}.secondary{border:1px solid #ffffff35;padding:11px 20px;border-radius:6px;font-weight:700;transition:.2s}.secondary:hover{border-color:var(--red);color:var(--red)}
+    .hero-tag{margin-top:54px;display:flex;gap:28px;flex-wrap:wrap;color:#aaa;font-size:.82rem}.hero-tag strong{display:block;color:white;font:700 1.2rem Orbitron,sans-serif}
+    section{padding:100px 0}.section-head{margin-bottom:42px}.section-head h2{font:700 clamp(2rem,5vw,3rem) Orbitron,sans-serif;letter-spacing:-1px}.section-head p{color:var(--muted);margin-top:10px}
+    .accent{color:var(--red)}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+    .panel{background:linear-gradient(145deg,#171720,#101016);border:1px solid var(--line);border-radius:12px;padding:30px}
+    .about-text{color:#c4c4ce;font-size:1.02rem}.about-text p+p{margin-top:16px}
+    .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .stat{background:#0d0d13;border:1px solid var(--line);border-radius:10px;padding:22px}
+    .stat strong{display:block;color:var(--red);font:800 1.7rem Orbitron,sans-serif}.stat span{color:#aaa;font-size:.82rem}
+    .games{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .game{min-height:210px;padding:22px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(150deg,#1a1922,#101016);display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;transition:.25s}
+    .game:before{content:"";position:absolute;width:150px;height:150px;right:-50px;top:-50px;border-radius:50%;background:#ff304f18;filter:blur(3px)}
+    .game:hover{transform:translateY(-6px);border-color:#ff304f88}
+    .game small{color:var(--red);font-weight:800;letter-spacing:2px;text-transform:uppercase}.game h3{font:700 1.15rem Orbitron,sans-serif;margin-top:7px}.game p{color:#aaa;font-size:.82rem;margin-top:5px}
+    .feature{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+    .rank-card{background:radial-gradient(circle at 80% 15%,#ff304f35,transparent 45%),#15141c;border:1px solid #ff304f55;border-radius:14px;padding:38px;text-align:center}
+    .rank-card .rank{font:800 clamp(2.5rem,6vw,4.5rem) Orbitron,sans-serif;color:var(--red);line-height:1.1}
+    .rank-card .label{font-weight:800;letter-spacing:3px;margin-top:12px}.rank-card p{color:#aaa;margin-top:12px;font-size:.9rem}
+    .feature-copy p{color:#bcbcc6;margin:14px 0 22px}
+    .content-box{border:1px dashed #ffffff35;border-radius:12px;padding:34px;text-align:center;background:#111118}.content-box h3{font:700 1.3rem Orbitron,sans-serif;margin-bottom:10px}.content-box p{color:#aaa;max-width:620px;margin:0 auto 20px}
+    .contact{text-align:center;background:linear-gradient(180deg,transparent,#1c0d13 100%)}
+    .contact h2{font:800 clamp(2rem,6vw,3.8rem) Orbitron,sans-serif}.contact p{color:#aaa;margin:16px auto 28px;max-width:560px}
+    footer{border-top:1px solid var(--line);padding:24px 0;color:#858590;font-size:.82rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;width:100%;padding:22px 5%;background:#101016;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.nav-ig{display:none}.about-grid,.feature{grid-template-columns:1fr}.games{grid-template-columns:repeat(2,1fr)}.hero:after{width:300px;height:300px;right:-30%;top:28%}}
+    @media(max-width:480px){h1{letter-spacing:-2px}.games{grid-template-columns:1fr 1fr;gap:10px}.game{min-height:175px;padding:16px}.panel{padding:22px}.hero-tag{gap:18px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#home">RED<span>OX</span></a>
+      <div class="links" id="navLinks">
+        <a href="#about">About</a><a href="#games">Games</a><a href="#achievement">Achievement</a><a href="#content">Content</a><a href="#contact">Contact</a>
+      </div>
+      <a class="ig-btn nav-ig" href="https://www.instagram.com/ig.redox10/" target="_blank" rel="noopener">Follow on Instagram ↗</a>
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="eyebrow">Gaming • Gameplay • Content Creator</div>
+      <h1>PLAY HARD.<br><span>STAY REDOX.</span></h1>
+      <p class="hero-copy">I'm REDOX — a gamer and emerging content creator sharing gameplay, clutch moments and the worlds I love to play in. From battle royale intensity to action-adventure stories, every game has a new challenge.</p>
+      <div class="actions"><a class="primary" href="https://www.instagram.com/ig.redox10/" target="_blank" rel="noopener">Explore my Instagram ↗</a><a class="secondary" href="#games">Explore my games</a></div>
+      <div class="hero-tag"><div><strong>CONQUEROR</strong>BGMI milestone</div><div><strong>4+</strong>Games played</div><div><strong>CREATOR</strong>Building my journey</div></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">The player behind the screen</div><h2>ABOUT <span class="accent">ME</span></h2><p>More than just a game. It's the grind, the strategy and the moments worth sharing.</p></div>
+      <div class="about-grid">
+        <div class="panel about-text"><p>Gaming has always been about exploring new worlds, improving my skills and taking on challenges. I've played across different genres — from story-driven adventures to competitive multiplayer battles.</p><p>I'm now growing as a content creator, bringing my gameplay and favourite gaming moments to Instagram. This is just the beginning of the REDOX journey.</p></div>
+        <div class="stat-grid"><div class="stat"><strong>01</strong><span>Competitive mindset</span></div><div class="stat"><strong>4+</strong><span>Game worlds explored</span></div><div class="stat"><strong>BGMI</strong><span>Conqueror reached</span></div><div class="stat"><strong>∞</strong><span>Room to improve</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">My gaming universe</div><h2>GAMES I <span class="accent">PLAY</span></h2><p>Different worlds. Different challenges. One love for gaming.</p></div>
+      <div class="games">
+        <article class="game"><small>Battle Royale</small><h3>BGMI</h3><p>Competitive matches • Conqueror reached</p></article>
+        <article class="game"><small>Action / Adventure</small><h3>God of War</h3><p>Epic battles and legendary stories</p></article>
+        <article class="game"><small>Action / Platform</small><h3>Prince of Persia</h3><p>Precision, movement and adventure</p></article>
+        <article class="game"><small>Open World</small><h3>Grand Theft Auto</h3><p>Open-world exploration and chaos</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievement">
+    <div class="wrap feature">
+      <div class="rank-card"><div class="eyebrow">Competitive milestone</div><div class="rank">CONQUEROR</div><div class="label">BGMI • RANK ACHIEVED</div><p>A milestone earned through consistency, focus and competitive gameplay.</p></div>
+      <div class="feature-copy"><div class="eyebrow">The grind pays off</div><h2>BUILT THROUGH<br><span class="accent">DEDICATION.</span></h2><p>Reaching Conqueror in BGMI is one of my proudest gaming milestones. It's a reminder that every match is a chance to learn, adapt and push further.</p><a class="secondary" href="https://www.instagram.com/ig.redox10/" target="_blank" rel="noopener">See my gaming journey ↗</a></div>
+    </div>
+  </section>
+
+  <section id="content">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">From gameplay to your feed</div><h2>THE <span class="accent">CONTENT</span></h2><p>I'm at the start of my creator journey — more moments and uploads coming.</p></div>
+      <div class="content-box"><h3>THE NEXT CLUTCH COULD BE YOUR FAVOURITE.</h3><p>Follow along for BGMI gameplay, intense moments, highlights and more gaming content as the REDOX channel grows.</p><a class="primary" href="https://www.instagram.com/ig.redox10/" target="_blank" rel="noopener">Follow @ig.redox10 ↗</a></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap"><div class="eyebrow">Let's connect</div><h2>READY PLAYER <span class="accent">ONE?</span></h2><p>Want to connect, talk games or collaborate? Find me on Instagram and be part of the journey.</p><a class="primary" href="https://www.instagram.com/ig.redox10/" target="_blank" rel="noopener">Instagram: @ig.redox10 ↗</a></div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> REDOX. All rights reserved.</span><span>Designed for the love of gaming.</span></div></footer>
+<script>
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>navLinks.classList.remove('open')));
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
